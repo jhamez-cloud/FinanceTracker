@@ -1,7 +1,7 @@
 import './TransactionList.css'
 import { CATEGORIES } from './TransactionForm'
 
-function TransactionList({ transactions, filterType, setFilterType, filterCategory, setFilterCategory }) {
+function TransactionList({ transactions, filterType, setFilterType, filterCategory, setFilterCategory, onDelete }) {
   let filteredTransactions = transactions;
   if (filterType !== "all") {
     filteredTransactions = filteredTransactions.filter(t => t.type === filterType);
@@ -34,16 +34,24 @@ function TransactionList({ transactions, filterType, setFilterType, filterCatego
             <th>Description</th>
             <th>Category</th>
             <th>Amount</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
           {filteredTransactions.map(t => (
             <tr key={t.id}>
-              <td>{t.date}</td>
-              <td>{t.description}</td>
-              <td>{t.category}</td>
-              <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
+              <td data-label="Date">{t.date}</td>
+              <td data-label="Description">{t.description}</td>
+              <td data-label="Category">{t.category}</td>
+              <td data-label="Amount" className={t.type === "income" ? "income-amount" : "expense-amount"}>
                 {t.type === "income" ? "+" : "-"}${t.amount}
+              </td>
+              <td>
+                <button className="delete-btn" onClick={() => {
+                  if (confirm('Delete this transaction?')) {
+                    onDelete(t.id);
+                  }
+                }}>Delete</button>
               </td>
             </tr>
           ))}
