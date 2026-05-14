@@ -19,13 +19,13 @@ npm run preview # Preview production build
 ## Architecture
 
 - **Framework**: React 19 with Vite 7
-- **State**: React useState (no external state management)
-- **Structure**: Single-component app in `src/App.jsx`
-- **Styling**: CSS in `src/App.css`
-
-The main App component handles:
-- Transaction list management (add/view/filter)
-- Income/expense calculations
-- Form handling for new transactions
+- **State**: React useState managed in App component (no external state management)
+- **Component Structure**:
+  - `App.jsx` - root component, manages transactions state and form/filter state
+  - `components/Summary.jsx` - displays income, expenses, and balance (calculates internally)
+  - `components/TransactionForm.jsx` - add transaction form
+  - `components/TransactionList.jsx` - transaction table with filtering
+- **Styling**: Each component has its own CSS file in `src/components/`
+- **Shared constants**: `CATEGORIES` exported from TransactionForm for reuse
 
 Data is stored in-memory only (no persistence).
